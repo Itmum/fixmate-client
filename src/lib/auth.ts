@@ -19,6 +19,7 @@ export const auth = betterAuth({
   // Sign up / sign in with email + password
   emailAndPassword: {
     enabled: true,
+    minPasswordLength: 6, // the assignment asks for 6 (Better Auth's default is 8)
   },
 
   // Extra fields saved on every user (besides name, email, image)
