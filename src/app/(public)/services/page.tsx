@@ -14,8 +14,9 @@ export default async function ServicesPage() {
 
       {/* Grid: 1 card per row on mobile, 2 on tablet, 3 on desktop */}
       <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {services.map((service) => (
-          <ServiceCard key={service._id} service={service} />
+        {services.map((service, index) => (
+          // the first 3 cards are visible straight away, so load their images eagerly
+          <ServiceCard key={service._id} service={service} eager={index < 3} />
         ))}
       </div>
     </main>

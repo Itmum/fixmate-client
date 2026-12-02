@@ -7,17 +7,19 @@ import type { Service } from "@/lib/types";
 
 // One service shown as a card (used on the Home and Browse Services pages).
 // "h-full" + "mt-auto" on the footer keep every card in a row the same height.
-export function ServiceCard({ service }: { service: Service }) {
+// eager = true → load the image right away (use it for the first row, which is visible immediately)
+export function ServiceCard({ service, eager = false }: { service: Service; eager?: boolean }) {
   return (
     <Card className="h-full pt-0">
       {/* Image */}
-      <div className="relative aspect-[3/2]">
+      <div className="relative aspect-3/2">
         <Image
           src={service.image}
           alt={service.title}
           fill
           sizes="(max-width: 768px) 100vw, 33vw"
           className="object-cover"
+          loading={eager ? "eager" : "lazy"}
         />
       </div>
 

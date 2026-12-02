@@ -18,14 +18,14 @@ export default async function ServiceDetailsPage(props: PageProps<"/services/[id
   return (
     <main className="mx-auto max-w-4xl p-10">
       {/* Large image */}
-      <div className="relative aspect-[2/1] overflow-hidden rounded-xl">
+      <div className="relative aspect-2/1 overflow-hidden rounded-xl">
         <Image
           src={service.image}
           alt={service.title}
           fill
           sizes="(max-width: 896px) 100vw, 896px"
           className="object-cover"
-          priority
+          preload // main image of the page → load it first ("priority" is deprecated in Next.js 16)
         />
       </div>
 
