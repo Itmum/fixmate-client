@@ -1,0 +1,68 @@
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { Badge } from "@/components/ui/badge";
+import type { Service } from "@/lib/types";
+
+// Service Details page — shown at "/services/<id>"
+export default async function ServiceDetailsPage(props: PageProps<"/services/[id]">) {
+  const { id } = await props.params; // the <id> part of the URL
+
+  const res = await fetch(`${process.env.API_URL}/api/services/${id}`);
+
+  // Server says 404 (wrong id, or not approved/available) → show the Not Found page
+  if (!res.ok) {
+    notFound();
+  }
+  const service: Service = await res.json();
+
+  return (
+    <main className="mx-auto max-w-4xl p-10">
+      {/* Large image */}
+      <div className="relative aspect-[2/1] overflow-hidden rounded-xl">
+        <Image
+          src={service.image}
+          alt={service.title}
+          fill
+          sizes="(max-width: 896px) 100vw, 896px"
+          className="object-cover"
+          priority
+        />
+      </div>
+
+      {/* Title + badges */}
+      <div className="mt-6 flex gap-2">
+        <Badge>{service.category}</Badge>
+        <Badge variant="secondary">{service.serviceMode}</Badge>
+      </div>
+      <h1 className="mt-3 text-4xl font-bold">{service.title}</h1>
+
+      {/* Key facts */}
+      <div className="mt-6 grid gap-4 rounded-xl border bg-card p-6 sm:grid-cols-4">
+        <div>
+          <p className="text-sm text-muted-foreground">Starting price</p>
+          <p className="text-lg font-semibold">${service.basePrice}</p>
+        </div>
+        <div>
+          <p className="text-sm text-muted-foreground">Estimated duration</p>
+          <p className="text-lg font-semibold">{service.estimatedDuration}</p>
+        </div>
+        <div>
+          <p className="text-sm text-muted-foreground">Service mode</p>
+          <p className="text-lg font-semibold">{service.serviceMode}</p>
+        </div>
+        <div>
+          <p className="text-sm text-muted-foreground">Service area</p>
+          <p className="text-lg font-semibold">{service.serviceArea}</p>
+        </div>
+      </div>
+
+      {/* Description */}
+      <h2 className="mt-8 text-2xl font-semibold">About this service</h2>
+      <p className="mt-2 text-muted-foreground">{service.description}</p>
+
+      {/* Technician (more details like photo and bio come after Better Auth) */}
+      <h2 className="mt-8 text-2xl font-semibold">Technician</h2>
+      <p className="mt-2">{service.technicianName}</p>
+    </main>
+  );
+}
