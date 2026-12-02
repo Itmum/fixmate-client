@@ -8,9 +8,19 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
+// Checks the password rules from the assignment.
+// Returns an error message, or "" when the password is OK.
+function checkPassword(password: string) {
+  if (password.length < 6) return "Password must be at least 6 characters";
+  if (!/[A-Z]/.test(password)) return "Add at least one uppercase letter (A-Z)";
+  if (!/[a-z]/.test(password)) return "Add at least one lowercase letter (a-z)";
+  return "";
+}
+
 // Sign Up page — shown at "/sign-up"
 export default function SignUpPage() {
   const router = useRouter();
+  const [passwordError, setPasswordError] = useState(""); // shown under the password field
   const [error, setError] = useState(""); // error message shown under the form
   const [loading, setLoading] = useState(false); // true while waiting for the server
 
@@ -23,6 +33,11 @@ export default function SignUpPage() {
     const email = String(form.get("email"));
     const password = String(form.get("password"));
     const role = String(form.get("role")); // "customer" or "technician"
+
+    // Check the password first — if it's not valid, show the error and stop here
+    const passwordProblem = checkPassword(password);
+    setPasswordError(passwordProblem);
+    if (passwordProblem) return;
 
     setError("");
     setLoading(true);
@@ -76,7 +91,20 @@ export default function SignUpPage() {
 
         <div className="space-y-2">
           <Label htmlFor="password">Password</Label>
-          <Input id="password" name="password" type="password" required />
+          <Input
+            id="password"
+            name="password"
+            type="password"
+            required
+            aria-invalid={passwordError ? true : undefined}
+          />
+          {passwordError ? (
+            <p className="text-sm text-destructive">{passwordError}</p>
+          ) : (
+            <p className="text-sm text-muted-foreground">
+              At least 6 characters, with an uppercase and a lowercase letter.
+            </p>
+          )}
         </div>
 
         {error && <p className="text-sm text-destructive">{error}</p>}
