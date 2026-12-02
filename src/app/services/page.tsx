@@ -1,3 +1,4 @@
+import { ServiceCard } from "@/components/service-card";
 import type { Service } from "@/lib/types";
 
 // Browse Services page — shown at "/services"
@@ -11,13 +12,12 @@ export default async function ServicesPage() {
       <h1 className="text-3xl font-bold">Browse Services</h1>
       <p className="mt-2 text-muted-foreground">{services.length} services found</p>
 
-      <ul className="mt-6 space-y-2">
+      {/* Grid: 1 card per row on mobile, 2 on tablet, 3 on desktop */}
+      <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {services.map((service) => (
-          <li key={service._id}>
-            {service.title} — {service.category} — ${service.basePrice}
-          </li>
+          <ServiceCard key={service._id} service={service} />
         ))}
-      </ul>
+      </div>
     </main>
   );
 }
