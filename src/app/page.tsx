@@ -1,3 +1,5 @@
+import { Button } from "@/components/ui/button";
+
 // Home page — shown at "/"
 export default function Home() {
   return (
@@ -6,6 +8,14 @@ export default function Home() {
       <p className="mt-2 text-gray-600">
         Device &amp; home appliance repair, by verified technicians.
       </p>
+
+      {/* shadcn Button: "default" is the main action, "outline" is a secondary one */}
+      <div className="mt-6 flex gap-3">
+        <Button size="lg">Book a repair</Button>
+        <Button size="lg" variant="outline">
+          Browse services
+        </Button>
+      </div>
     </main>
   );
 }
