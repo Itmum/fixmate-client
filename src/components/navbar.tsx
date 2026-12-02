@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/logo";
+import { MobileMenu } from "@/components/mobile-menu";
 import { NavLinks } from "@/components/nav-links";
 import { buttonVariants } from "@/components/ui/button";
 
@@ -14,8 +15,8 @@ export function Navbar() {
         {/* Page links — active one is highlighted (hidden on small screens for now) */}
         <NavLinks />
 
-        {/* Logged-out buttons (the avatar menu comes after Better Auth) */}
-        <div className="flex gap-2">
+        {/* Logged-out buttons — desktop only (the avatar menu comes after Better Auth) */}
+        <div className="hidden gap-2 md:flex">
           <Link href="/sign-in" className={buttonVariants({ variant: "ghost" })}>
             Sign In
           </Link>
@@ -23,6 +24,9 @@ export function Navbar() {
             Sign Up
           </Link>
         </div>
+
+        {/* ☰ menu — mobile only */}
+        <MobileMenu />
       </nav>
     </header>
   );
