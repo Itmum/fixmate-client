@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import { signUp } from "@/lib/auth-client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -21,7 +22,6 @@ function checkPassword(password: string) {
 export default function SignUpPage() {
   const router = useRouter();
   const [passwordError, setPasswordError] = useState(""); // shown under the password field
-  const [error, setError] = useState(""); // error message shown under the form
   const [loading, setLoading] = useState(false); // true while waiting for the server
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -39,7 +39,6 @@ export default function SignUpPage() {
     setPasswordError(passwordProblem);
     if (passwordProblem) return;
 
-    setError("");
     setLoading(true);
 
     // Ask Better Auth to create the account (the server double-checks the role)
@@ -47,12 +46,14 @@ export default function SignUpPage() {
 
     setLoading(false);
 
+    // Failed (e.g. email already used) → red toast
     if (error) {
-      setError(error.message || "Sign up failed");
+      toast.error(error.message || "Sign up failed");
       return;
     }
 
-    // Success → go home (role-based dashboards come later)
+    // Success → green toast, then go home (role-based dashboards come later)
+    toast.success("Account created! Welcome to FixMate");
     router.push("/");
   }
 
@@ -106,8 +107,6 @@ export default function SignUpPage() {
             </p>
           )}
         </div>
-
-        {error && <p className="text-sm text-destructive">{error}</p>}
 
         <Button type="submit" size="lg" className="w-full" disabled={loading}>
           {loading ? "Creating account..." : "Sign Up"}
