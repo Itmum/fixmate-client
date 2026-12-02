@@ -48,39 +48,40 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* FixMate colours — taken from the Figma design system ("FixMate Color" variables) */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --background: #f7f4ee; /* surface/canvas — warm off-white page background */
+  --foreground: #0b1a2b; /* ink/900 — main text (navy) */
+  --card: #ffffff; /* surface/card */
+  --card-foreground: #0b1a2b;
+  --popover: #ffffff;
+  --popover-foreground: #0b1a2b;
+  --primary: #ff5a1f; /* brand/primary — wrench orange, main buttons */
+  --primary-foreground: #ffffff;
+  --secondary: #efebe3; /* surface/sunken */
+  --secondary-foreground: #0b1a2b;
+  --muted: #efebe3;
+  --muted-foreground: #5b6b7d; /* ink/500 — grey helper text */
+  --accent: #ffe9df; /* brand/primary-soft — light orange hover */
+  --accent-foreground: #0b1a2b;
+  --destructive: #dc2626; /* status/rejected — red */
+  --border: #e4dfd5; /* border/default */
+  --input: #e4dfd5;
+  --ring: #ff5a1f; /* focus outline */
+  --chart-1: #ff5a1f; /* orange */
+  --chart-2: #0e9f8e; /* teal */
+  --chart-3: #4f46e5; /* indigo */
+  --chart-4: #2563eb; /* blue */
+  --chart-5: #b45309; /* amber */
+  --radius: 0.75rem; /* 12px — radius/md */
+  --sidebar: #0b1a2b; /* brand/night — dark dashboard sidebar */
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #ff5a1f;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #2a3b4f; /* ink/700 — active menu item */
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #2a3b4f;
+  --sidebar-ring: #ff5a1f;
 }
 
 .dark {
