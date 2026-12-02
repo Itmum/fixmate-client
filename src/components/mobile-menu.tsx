@@ -41,6 +41,7 @@ export function MobileMenu() {
             <SheetClose
               key={link.href}
               render={<Link href={link.href} />}
+              nativeButton={false} // it renders a link, not a <button>
               className={
                 isActiveLink(pathname, link.href)
                   ? "rounded-lg bg-accent px-3 py-2 font-medium text-primary"
@@ -55,12 +56,14 @@ export function MobileMenu() {
         <div className="mt-auto flex flex-col gap-2 p-4">
           <SheetClose
             render={<Link href="/sign-in" />}
+            nativeButton={false}
             className={buttonVariants({ variant: "outline", size: "lg" })}
           >
             Sign In
           </SheetClose>
           <SheetClose
             render={<Link href="/sign-up" />}
+            nativeButton={false}
             className={buttonVariants({ size: "lg" })}
           >
             Sign Up
