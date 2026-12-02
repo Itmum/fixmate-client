@@ -1,9 +1,8 @@
 import { Suspense } from "react";
-import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { MobileMenu } from "@/components/mobile-menu";
 import { NavLinks, NavLinksFallback } from "@/components/nav-links";
-import { buttonVariants } from "@/components/ui/button";
+import { UserMenu } from "@/components/user-menu";
 
 // Top navigation bar for the public pages.
 // "sticky top-0" keeps it at the top of the screen while scrolling.
@@ -22,14 +21,9 @@ export function Navbar() {
           <NavLinks />
         </Suspense>
 
-        {/* Logged-out buttons — desktop only (the avatar menu comes after Better Auth) */}
-        <div className="hidden gap-2 md:flex">
-          <Link href="/sign-in" className={buttonVariants({ variant: "ghost" })}>
-            Sign In
-          </Link>
-          <Link href="/sign-up" className={buttonVariants()}>
-            Sign Up
-          </Link>
+        {/* Sign In / Sign Up, or the avatar menu when logged in — desktop only */}
+        <div className="hidden md:block">
+          <UserMenu />
         </div>
 
         {/* ☰ menu — mobile only (appears as soon as the URL is known) */}
