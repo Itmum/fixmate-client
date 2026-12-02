@@ -17,6 +17,22 @@ export function isActiveLink(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname.startsWith(href);
 }
 
+// Same links without the active highlight.
+// Shown by <Suspense> for a moment while usePathname() is not ready yet (see navbar.tsx).
+export function NavLinksFallback() {
+  return (
+    <ul className="hidden gap-8 md:flex">
+      {navLinks.map((link) => (
+        <li key={link.href}>
+          <Link href={link.href} className="font-medium hover:text-primary">
+            {link.label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 // Desktop navbar links. The link for the current page is orange and underlined.
 export function NavLinks() {
   const pathname = usePathname(); // current URL path, e.g. "/services/123"
