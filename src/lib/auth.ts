@@ -3,6 +3,7 @@
 //       https://www.better-auth.com/docs/adapters/mongo
 
 import { betterAuth } from "better-auth";
+import { APIError } from "better-auth/api";
 import { nextCookies } from "better-auth/next-js";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { MongoClient } from "mongodb";
@@ -18,6 +19,41 @@ export const auth = betterAuth({
   // Sign up / sign in with email + password
   emailAndPassword: {
     enabled: true,
+  },
+
+  // Extra fields saved on every user (besides name, email, image)
+  user: {
+    additionalFields: {
+      // "customer" | "technician" | "admin"
+      role: { type: "string", input: true, defaultValue: "customer" },
+      // Filled in later on the Update Profile page
+      phone: { type: "string", input: true, required: false },
+      area: { type: "string", input: true, required: false },
+      bio: { type: "string", input: true, required: false },
+    },
+  },
+
+  // Code that runs right before Better Auth writes a user to the database
+  databaseHooks: {
+    user: {
+      create: {
+        // SECURITY: anyone can send role: "admin" with a hand-made request,
+        // so the server decides: "technician" stays, everything else becomes "customer".
+        // (The admin account is created manually in the database.)
+        before: async (user) => {
+          const role = user.role === "technician" ? "technician" : "customer";
+          return { data: { ...user, role } };
+        },
+      },
+      update: {
+        // Users can update their profile, but never their own role
+        before: async (data) => {
+          if (data.role !== undefined) {
+            throw new APIError("FORBIDDEN", { message: "You cannot change your role" });
+          }
+        },
+      },
+    },
   },
 
   // nextCookies lets server actions set the login cookie. Keep it LAST in the list.
