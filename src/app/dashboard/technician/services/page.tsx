@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DeleteServiceButton } from "@/components/delete-service-button";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import {
@@ -66,6 +67,7 @@ export default async function MyServicesPage() {
                 <TableHead>Price</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead>Available</TableHead>
+                <TableHead className="text-right">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -80,6 +82,13 @@ export default async function MyServicesPage() {
                     </Badge>
                   </TableCell>
                   <TableCell>{service.isAvailable ? "Yes" : "No"}</TableCell>
+                  <TableCell className="text-right">
+                    <DeleteServiceButton
+                      serviceId={service._id}
+                      serviceTitle={service.title}
+                      technicianEmail={user.email}
+                    />
+                  </TableCell>
                 </TableRow>
               ))}
             </TableBody>
