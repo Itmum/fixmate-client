@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { ImageUpload } from "@/components/image-upload";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -145,17 +146,10 @@ export function ServiceForm({ technicianName, technicianEmail, service }: Props)
         />
       </div>
 
-      {/* Image link for now — uploading photos (ImgBB) comes in a later step */}
+      {/* Pick a photo → uploaded to ImgBB → its link is saved as "image" */}
       <div className="space-y-2">
-        <Label htmlFor="image">Image URL</Label>
-        <Input
-          id="image"
-          name="image"
-          type="url"
-          defaultValue={service?.image}
-          placeholder="https://..."
-          required
-        />
+        <Label>Service image</Label>
+        <ImageUpload name="image" defaultValue={service?.image} required />
       </div>
 
       <div className="space-y-2">
