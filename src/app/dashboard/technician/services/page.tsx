@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Pencil } from "lucide-react";
 import { DeleteServiceButton } from "@/components/delete-service-button";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -82,7 +83,13 @@ export default async function MyServicesPage() {
                     </Badge>
                   </TableCell>
                   <TableCell>{service.isAvailable ? "Yes" : "No"}</TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="space-x-2 text-right">
+                    <Link
+                      href={`/dashboard/technician/edit-service/${service._id}`}
+                      className={buttonVariants({ variant: "outline", size: "sm" })}
+                    >
+                      <Pencil /> Edit
+                    </Link>
                     <DeleteServiceButton
                       serviceId={service._id}
                       serviceTitle={service.title}
