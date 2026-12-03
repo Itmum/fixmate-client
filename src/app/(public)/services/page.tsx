@@ -1,4 +1,5 @@
 import { ServiceCard } from "@/components/service-card";
+import { ServicesFilters } from "@/components/services-filters";
 import type { Service } from "@/lib/types";
 
 // Browse Services page — shown at "/services"
@@ -28,6 +29,16 @@ export default async function ServicesPage({
       <p className="mt-2 text-muted-foreground">
         {services.length} services found{category ? ` in ${category}` : ""}
       </p>
+
+      {/* key: when the address changes (e.g. "Clear"), the form starts fresh with the new values */}
+      <div className="mt-6">
+        <ServicesFilters
+          key={params.toString()}
+          search={search}
+          category={category}
+          sort={sort}
+        />
+      </div>
 
       {services.length === 0 ? (
         <p className="mt-6 rounded-xl border bg-card p-10 text-center text-muted-foreground">
