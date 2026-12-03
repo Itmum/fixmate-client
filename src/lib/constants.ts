@@ -6,6 +6,7 @@ export const categories = [
   "AC",
   "Refrigerator",
   "TV",
+  "Washing Machine",
   "Electrical",
 ];
 

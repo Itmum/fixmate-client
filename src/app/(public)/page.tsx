@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { CategoriesSection } from "@/components/categories-section";
 import { FeaturedServices, FeaturedServicesLoading } from "@/components/featured-services";
 import { HeroSection } from "@/components/hero-section";
 import { HowItWorks } from "@/components/how-it-works";
@@ -27,6 +28,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <CategoriesSection />
     </main>
   );
 }
