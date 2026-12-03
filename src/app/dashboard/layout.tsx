@@ -4,6 +4,10 @@ import { ArrowLeft } from "lucide-react";
 import { DashboardNav } from "@/components/dashboard-nav";
 import { Logo } from "@/components/logo";
 
+// Dashboard pages must check who is logged in (reads the login cookie) on every visit,
+// so they can't open "instantly". This tells Next.js that's expected (stops the dev hint).
+export const instant = false;
+
 // Layout for every page inside /dashboard.
 // Dark sidebar on the left (on top for mobile) + the page on the right.
 // No navbar and footer here — those are only for the (public) pages.

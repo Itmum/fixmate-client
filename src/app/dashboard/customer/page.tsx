@@ -3,6 +3,9 @@ import { CalendarCheck } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { requireUser } from "@/lib/session";
 
+// Checks the login on every visit (see dashboard/layout.tsx)
+export const instant = false;
+
 export const metadata = {
   title: "Customer Dashboard | FixMate",
 };
