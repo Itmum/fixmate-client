@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { RequestRepairButton } from "@/components/request-repair-button";
 import { Badge } from "@/components/ui/badge";
 import type { Service } from "@/lib/types";
 
@@ -37,6 +38,11 @@ export default async function ServiceDetailsPage(props: {
         <Badge variant="secondary">{service.serviceMode}</Badge>
       </div>
       <h1 className="mt-3 text-4xl font-bold">{service.title}</h1>
+
+      {/* Book this service (what it shows depends on who is logged in) */}
+      <div className="mt-6">
+        <RequestRepairButton service={service} />
+      </div>
 
       {/* Key facts */}
       <div className="mt-6 grid gap-4 rounded-xl border bg-card p-6 sm:grid-cols-4">
