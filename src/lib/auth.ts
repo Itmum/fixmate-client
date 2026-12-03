@@ -7,9 +7,23 @@ import { APIError } from "better-auth/api";
 import { nextCookies } from "better-auth/next-js";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { MongoClient } from "mongodb";
+import { attachDatabasePool } from "@vercel/functions";
 
 // Connect to the same MongoDB database as our Express server
 const client = new MongoClient(process.env.MONGODB_URI as string);
+
+// Vercel helper: closes idle database connections properly before Vercel
+// pauses the app. Docs: https://vercel.com/docs/functions/functions-api-reference/vercel-functions-package
+attachDatabasePool(client);
+
+// Connect FIRST and wait until it's done, before Better Auth starts.
+// Why: otherwise Better Auth opens the connection in the background, Vercel may
+// pause the app in the middle of it, and the MongoDB client stays broken
+// ("Topology is closed"). Skipped during "next build" (no database needed there).
+if (process.env.NEXT_PHASE !== "phase-production-build") {
+  await client.connect();
+}
+
 const db = client.db(process.env.DB_NAME);
 
 export const auth = betterAuth({
