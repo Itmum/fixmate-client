@@ -60,58 +60,104 @@ export default async function BookingRequestsPage({
             : "No repair requests yet. They appear here when customers book your services."}
         </p>
       ) : (
-        <div className="rounded-xl border bg-card">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Customer</TableHead>
-                <TableHead>Service</TableHead>
-                <TableHead>Preferred date</TableHead>
-                <TableHead>Problem</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {bookings.map((booking) => (
-                <TableRow key={booking._id}>
-                  {/* Name, phone and address together */}
-                  <TableCell>
-                    <p className="font-medium">{booking.customerName}</p>
-                    <p className="text-xs text-muted-foreground">{booking.customerPhone}</p>
-                    <p className="text-xs text-muted-foreground">{booking.address}</p>
-                  </TableCell>
-                  <TableCell>{booking.serviceTitle}</TableCell>
-                  <TableCell>{new Date(booking.preferredDate).toLocaleDateString("en-GB")}</TableCell>
-                  {/* Long text wraps instead of making the table very wide */}
-                  <TableCell className="max-w-xs whitespace-normal text-sm">
-                    {booking.problemDescription}
-                  </TableCell>
-                  <TableCell>
-                    <div className="flex flex-col items-start gap-1">
-                      <Badge className={`capitalize ${bookingStatusColors[booking.status]}`}>
-                        {booking.status}
-                      </Badge>
-                      {/* Completed jobs also show if the customer has paid */}
-                      {booking.status === "completed" && (
-                        <Badge className={`capitalize ${paymentStatusColors[booking.paymentStatus]}`}>
-                          {booking.paymentStatus} · ${booking.finalAmount}
-                        </Badge>
-                      )}
-                    </div>
-                  </TableCell>
-                  <TableCell>
+        <>
+          {/* PHONES AND TABLETS: one card per request (lg:hidden = hide on large screens) */}
+          <div className="space-y-4 lg:hidden">
+            {bookings.map((booking) => (
+              <div key={booking._id} className="rounded-xl border bg-card p-4">
+                <div className="flex items-start justify-between gap-3">
+                  <p className="font-medium">{booking.serviceTitle}</p>
+                  <Badge className={`shrink-0 capitalize ${bookingStatusColors[booking.status]}`}>
+                    {booking.status}
+                  </Badge>
+                </div>
+
+                {/* Customer details */}
+                <div className="mt-3 space-y-1 text-sm">
+                  <p className="font-medium">{booking.customerName}</p>
+                  <p className="text-muted-foreground">{booking.customerPhone}</p>
+                  <p className="text-muted-foreground">{booking.address}</p>
+                  <p className="text-muted-foreground">
+                    Preferred date: {new Date(booking.preferredDate).toLocaleDateString("en-GB")}
+                  </p>
+                </div>
+
+                <p className="mt-3 rounded-lg bg-muted p-3 text-sm">{booking.problemDescription}</p>
+
+                {booking.status === "completed" && (
+                  <Badge className={`mt-3 capitalize ${paymentStatusColors[booking.paymentStatus]}`}>
+                    {booking.paymentStatus} · ${booking.finalAmount}
+                  </Badge>
+                )}
+
+                {/* Buttons only for jobs that can still move forward */}
+                {["requested", "accepted", "in-progress"].includes(booking.status) && (
+                  <div className="mt-3 border-t pt-3">
                     <RequestActions
                       bookingId={booking._id}
                       status={booking.status}
                       basePrice={booking.basePrice}
                     />
-                  </TableCell>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+
+          {/* LARGE SCREENS: the table (hidden on phones and tablets) */}
+          <div className="hidden rounded-xl border bg-card lg:block">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Customer</TableHead>
+                  <TableHead>Service</TableHead>
+                  <TableHead>Preferred date</TableHead>
+                  <TableHead>Problem</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead className="text-right">Actions</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
+              </TableHeader>
+              <TableBody>
+                {bookings.map((booking) => (
+                  <TableRow key={booking._id}>
+                    {/* Name, phone and address together */}
+                    <TableCell>
+                      <p className="font-medium">{booking.customerName}</p>
+                      <p className="text-xs text-muted-foreground">{booking.customerPhone}</p>
+                      <p className="text-xs text-muted-foreground">{booking.address}</p>
+                    </TableCell>
+                    <TableCell>{booking.serviceTitle}</TableCell>
+                    <TableCell>{new Date(booking.preferredDate).toLocaleDateString("en-GB")}</TableCell>
+                    {/* Long text wraps instead of making the table very wide */}
+                    <TableCell className="max-w-xs whitespace-normal text-sm">
+                      {booking.problemDescription}
+                    </TableCell>
+                    <TableCell>
+                      <div className="flex flex-col items-start gap-1">
+                        <Badge className={`capitalize ${bookingStatusColors[booking.status]}`}>
+                          {booking.status}
+                        </Badge>
+                        {/* Completed jobs also show if the customer has paid */}
+                        {booking.status === "completed" && (
+                          <Badge className={`capitalize ${paymentStatusColors[booking.paymentStatus]}`}>
+                            {booking.paymentStatus} · ${booking.finalAmount}
+                          </Badge>
+                        )}
+                      </div>
+                    </TableCell>
+                    <TableCell>
+                      <RequestActions
+                        bookingId={booking._id}
+                        status={booking.status}
+                        basePrice={booking.basePrice}
+                      />
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        </>
       )}
     </div>
   );

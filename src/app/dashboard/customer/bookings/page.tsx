@@ -49,8 +49,8 @@ export default async function MyBookingsPage() {
         </div>
       ) : (
         <>
-          {/* PHONES: one card per booking (md:hidden = hide from tablets up) */}
-          <div className="space-y-4 md:hidden">
+          {/* PHONES AND TABLETS: one card per booking (lg:hidden = hide on large screens) */}
+          <div className="space-y-4 lg:hidden">
             {bookings.map((booking) => (
               <div key={booking._id} className="rounded-xl border bg-card p-4">
                 <div className="flex items-center gap-3">
@@ -92,8 +92,8 @@ export default async function MyBookingsPage() {
             ))}
           </div>
   
-          {/* TABLETS AND UP: the table (hidden on phones) */}
-          <div className="hidden rounded-xl border bg-card md:block">
+          {/* LARGE SCREENS: the table (hidden on phones and tablets) */}
+          <div className="hidden rounded-xl border bg-card lg:block">
             <Table>
               <TableHeader>
                 <TableRow>
