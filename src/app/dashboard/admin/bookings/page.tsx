@@ -1,3 +1,4 @@
+import { StatusFilter } from "@/components/status-filter";
 import { Badge } from "@/components/ui/badge";
 import {
   Table,
@@ -20,10 +21,20 @@ export const metadata = {
 
 // All Bookings page — shown at "/dashboard/admin/bookings"
 // Read-only: the admin only watches, technicians and customers change bookings.
-export default async function AllBookingsPage() {
+// With a filter: "/dashboard/admin/bookings?status=completed"
+export default async function AllBookingsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ status?: string }>;
+}) {
   await requireUser("admin"); // only admins can see this page
+  const { status } = await searchParams; // undefined when "All" is selected
 
-  const res = await fetch(`${process.env.API_URL}/api/admin/bookings`);
+  let url = `${process.env.API_URL}/api/admin/bookings`;
+  if (status) {
+    url = url + `?status=${status}`;
+  }
+  const res = await fetch(url);
   const bookings: Booking[] = await res.json();
 
   return (
@@ -31,13 +42,19 @@ export default async function AllBookingsPage() {
       <div>
         <h1 className="text-3xl font-bold">All Bookings</h1>
         <p className="mt-1 text-muted-foreground">
-          {bookings.length} booking(s) across FixMate.
+          {bookings.length} booking(s) shown.
         </p>
       </div>
 
+      <StatusFilter
+        basePath="/dashboard/admin/bookings"
+        statuses={["requested", "accepted", "in-progress", "completed", "rejected", "cancelled"]}
+        current={status}
+      />
+
       {bookings.length === 0 ? (
         <p className="rounded-xl border bg-card p-10 text-center text-muted-foreground">
-          No bookings yet.
+          {status ? `No ${status.replace("-", " ")} bookings right now.` : "No bookings yet."}
         </p>
       ) : (
         <div className="rounded-xl border bg-card">
