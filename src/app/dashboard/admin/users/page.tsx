@@ -65,7 +65,7 @@ export default async function ManageUsersPage() {
                   {user.email === admin.email ? (
                     <Badge variant="secondary">Admin (you)</Badge>
                   ) : (
-                    <RoleSelect userId={user._id} currentRole={user.role} />
+                    <RoleSelect userId={user._id} userName={user.name} currentRole={user.role} />
                   )}
                 </TableCell>
               </TableRow>
