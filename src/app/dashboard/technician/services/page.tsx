@@ -11,6 +11,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { statusColors } from "@/lib/constants";
 import { requireUser } from "@/lib/session";
 import type { Service } from "@/lib/types";
 
@@ -19,13 +20,6 @@ export const instant = false;
 
 export const metadata = {
   title: "My Services | FixMate",
-};
-
-// Badge colors for each approval status
-const statusColors: Record<string, string> = {
-  pending: "bg-amber-100 text-amber-700",
-  approved: "bg-emerald-100 text-emerald-700",
-  rejected: "bg-red-100 text-red-600",
 };
 
 // My Services page — shown at "/dashboard/technician/services"
