@@ -1,4 +1,4 @@
-import { AddServiceForm } from "@/components/add-service-form";
+import { ServiceForm } from "@/components/service-form";
 import { requireUser } from "@/lib/session";
 
 // Checks the login on every visit (see dashboard/layout.tsx)
@@ -22,7 +22,7 @@ export default async function AddServicePage() {
       </div>
 
       {/* The form runs in the browser; we pass it who is adding the service */}
-      <AddServiceForm technicianName={user.name} technicianEmail={user.email} />
+      <ServiceForm technicianName={user.name} technicianEmail={user.email} />
     </div>
   );
 }
