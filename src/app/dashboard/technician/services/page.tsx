@@ -52,48 +52,84 @@ export default async function MyServicesPage() {
           You haven&apos;t added any services yet.
         </p>
       ) : (
-        // One row per service
-        <div className="rounded-xl border bg-card">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Service</TableHead>
-                <TableHead>Category</TableHead>
-                <TableHead>Price</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Available</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {services.map((service) => (
-                <TableRow key={service._id}>
-                  <TableCell className="font-medium">{service.title}</TableCell>
-                  <TableCell>{service.category}</TableCell>
-                  <TableCell>${service.basePrice}</TableCell>
-                  <TableCell>
-                    <Badge className={`capitalize ${statusColors[service.approvalStatus]}`}>
-                      {service.approvalStatus}
-                    </Badge>
-                  </TableCell>
-                  <TableCell>{service.isAvailable ? "Yes" : "No"}</TableCell>
-                  <TableCell className="space-x-2 text-right">
-                    <Link
-                      href={`/dashboard/technician/edit-service/${service._id}`}
-                      className={buttonVariants({ variant: "outline", size: "sm" })}
-                    >
-                      <Pencil /> Edit
-                    </Link>
-                    <DeleteServiceButton
-                      serviceId={service._id}
-                      serviceTitle={service.title}
-                    />
-                  </TableCell>
+        <>
+          {/* PHONES AND TABLETS: one card per service (lg:hidden = hide on large screens) */}
+          <div className="space-y-4 lg:hidden">
+            {services.map((service) => (
+              <div key={service._id} className="rounded-xl border bg-card p-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="font-medium">{service.title}</p>
+                    <p className="text-sm text-muted-foreground">{service.category}</p>
+                  </div>
+                  <Badge className={`shrink-0 capitalize ${statusColors[service.approvalStatus]}`}>
+                    {service.approvalStatus}
+                  </Badge>
+                </div>
+
+                <div className="mt-3 flex justify-between text-sm">
+                  <span className="text-muted-foreground">
+                    Available: {service.isAvailable ? "Yes" : "No"}
+                  </span>
+                  <span className="font-semibold">${service.basePrice}</span>
+                </div>
+
+                <div className="mt-3 flex justify-end gap-2 border-t pt-3">
+                  <Link
+                    href={`/dashboard/technician/edit-service/${service._id}`}
+                    className={buttonVariants({ variant: "outline", size: "sm" })}
+                  >
+                    <Pencil /> Edit
+                  </Link>
+                  <DeleteServiceButton serviceId={service._id} serviceTitle={service.title} />
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* LARGE SCREENS: the table (hidden on phones and tablets) */}
+          <div className="hidden rounded-xl border bg-card lg:block">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Service</TableHead>
+                  <TableHead>Category</TableHead>
+                  <TableHead>Price</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead>Available</TableHead>
+                  <TableHead className="text-right">Actions</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
+              </TableHeader>
+              <TableBody>
+                {services.map((service) => (
+                  <TableRow key={service._id}>
+                    <TableCell className="font-medium">{service.title}</TableCell>
+                    <TableCell>{service.category}</TableCell>
+                    <TableCell>${service.basePrice}</TableCell>
+                    <TableCell>
+                      <Badge className={`capitalize ${statusColors[service.approvalStatus]}`}>
+                        {service.approvalStatus}
+                      </Badge>
+                    </TableCell>
+                    <TableCell>{service.isAvailable ? "Yes" : "No"}</TableCell>
+                    <TableCell className="space-x-2 text-right">
+                      <Link
+                        href={`/dashboard/technician/edit-service/${service._id}`}
+                        className={buttonVariants({ variant: "outline", size: "sm" })}
+                      >
+                        <Pencil /> Edit
+                      </Link>
+                      <DeleteServiceButton
+                        serviceId={service._id}
+                        serviceTitle={service.title}
+                      />
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        </>
       )}
     </div>
   );
