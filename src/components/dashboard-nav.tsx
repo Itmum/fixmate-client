@@ -28,7 +28,8 @@ const linksByRole = {
 // Every role also gets the profile page
 const profileLink = { href: "/dashboard/profile", label: "Update Profile" };
 
-export function DashboardNav() {
+// onLinkClick: optional — the mobile menu passes a function that closes it
+export function DashboardNav({ onLinkClick }: { onLinkClick?: () => void }) {
   const pathname = usePathname(); // current URL, e.g. "/dashboard/customer"
   const { data: session } = useSession(); // logged-in user (or null)
 
@@ -42,16 +43,17 @@ export function DashboardNav() {
   const links = [...(linksByRole[role] ?? linksByRole.customer), profileLink];
 
   return (
-    // Mobile: links in a row (scrolls sideways). Desktop: links in a column.
-    <nav className="flex gap-1 overflow-x-auto md:flex-col">
+    // Links in a column (desktop sidebar and the mobile slide-in menu)
+    <nav className="flex flex-col gap-1">
       {links.map((link) => (
         <Link
           key={link.href}
           href={link.href}
+          onClick={onLinkClick}
           className={
             pathname === link.href
-              ? "whitespace-nowrap rounded-lg bg-sidebar-accent px-3 py-2 font-medium text-primary"
-              : "whitespace-nowrap rounded-lg px-3 py-2 font-medium hover:bg-sidebar-accent"
+              ? "rounded-lg bg-sidebar-accent px-3 py-2 font-medium text-primary"
+              : "rounded-lg px-3 py-2 font-medium hover:bg-sidebar-accent"
           }
         >
           {link.label}
