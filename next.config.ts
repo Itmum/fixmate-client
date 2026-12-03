@@ -5,12 +5,11 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
-  // Websites that <Image> is allowed to load pictures from
+  // Websites that <Image> is allowed to load pictures from.
+  // "**" = any website (technicians can paste an image link from anywhere),
+  // but only secure "https" links.
   images: {
-    remotePatterns: [
-      { protocol: "https", hostname: "placehold.co" }, // sample images (seed data)
-      { protocol: "https", hostname: "i.ibb.co" }, // images uploaded with ImgBB
-    ],
+    remotePatterns: [{ protocol: "https", hostname: "**" }],
   },
   turbopack: {
     rules: {
