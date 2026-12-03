@@ -22,6 +22,16 @@ export const auth = betterAuth({
     minPasswordLength: 6, // the assignment asks for 6 (Better Auth's default is 8)
   },
 
+  // "Continue with Google" — Docs: https://www.better-auth.com/docs/authentication/google
+  // The keys come from Google Cloud Console → Credentials (saved in .env.local)
+  // New Google users get the role "customer" (see databaseHooks below).
+  socialProviders: {
+    google: {
+      clientId: process.env.GOOGLE_CLIENT_ID as string,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
+    },
+  },
+
   // Extra fields saved on every user (besides name, email, image)
   user: {
     additionalFields: {
