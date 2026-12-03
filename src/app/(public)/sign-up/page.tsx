@@ -52,9 +52,10 @@ export default function SignUpPage() {
       return;
     }
 
-    // Success → green toast, then go home (role-based dashboards come later)
+    // Success → green toast, then go to the dashboard
+    // (the proxy sends you to YOUR role's dashboard, e.g. /dashboard/customer)
     toast.success("Account created! Welcome to FixMate");
-    router.push("/");
+    router.push("/dashboard");
   }
 
   return (

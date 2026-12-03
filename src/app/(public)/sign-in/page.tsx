@@ -31,9 +31,17 @@ export default function SignInPage() {
       return;
     }
 
-    // Success → green toast, then go home (role-based dashboards come later)
+    // Success → green toast, then go to the page you wanted before signing in.
+    // The proxy adds it to the address, e.g. /sign-in?redirect=/dashboard/customer/bookings
     toast.success("Welcome back!");
-    router.push("/");
+    const redirect = new URLSearchParams(window.location.search).get("redirect");
+
+    // Only accept dashboard addresses (so nobody can send you to another website)
+    if (redirect && redirect.startsWith("/dashboard")) {
+      router.push(redirect);
+    } else {
+      router.push("/dashboard"); // the proxy sends you to YOUR role's dashboard
+    }
   }
 
   return (
