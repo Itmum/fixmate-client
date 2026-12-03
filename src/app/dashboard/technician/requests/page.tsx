@@ -1,4 +1,5 @@
 import { RequestActions } from "@/components/request-actions";
+import { StatusFilter } from "@/components/status-filter";
 import { Badge } from "@/components/ui/badge";
 import {
   Table,
@@ -20,13 +21,21 @@ export const metadata = {
 };
 
 // Booking Requests page — shown at "/dashboard/technician/requests"
-export default async function BookingRequestsPage() {
+// With a filter: "/dashboard/technician/requests?status=accepted"
+export default async function BookingRequestsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ status?: string }>;
+}) {
   const user = await requireUser("technician");
+  const { status } = await searchParams; // undefined when "All" is selected
 
   // Ask the server for the bookings of this technician's services
-  const res = await fetch(
-    `${process.env.API_URL}/api/bookings/technician?email=${encodeURIComponent(user.email)}`
-  );
+  let url = `${process.env.API_URL}/api/bookings/technician?email=${encodeURIComponent(user.email)}`;
+  if (status) {
+    url = url + `&status=${status}`;
+  }
+  const res = await fetch(url);
   const bookings: Booking[] = await res.json();
 
   return (
@@ -38,9 +47,17 @@ export default async function BookingRequestsPage() {
         </p>
       </div>
 
+      <StatusFilter
+        basePath="/dashboard/technician/requests"
+        statuses={["requested", "accepted", "in-progress", "completed"]}
+        current={status}
+      />
+
       {bookings.length === 0 ? (
         <p className="rounded-xl border bg-card p-10 text-center text-muted-foreground">
-          No repair requests yet. They appear here when customers book your services.
+          {status
+            ? `No ${status.replace("-", " ")} requests right now.`
+            : "No repair requests yet. They appear here when customers book your services."}
         </p>
       ) : (
         <div className="rounded-xl border bg-card">
