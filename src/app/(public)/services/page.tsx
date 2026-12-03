@@ -8,7 +8,8 @@ export default async function ServicesPage() {
   const services: Service[] = await res.json();
 
   return (
-    <main className="p-10">
+    // max-w-7xl + px-4 = same width and side spacing as the navbar
+    <main className="mx-auto max-w-7xl px-4 py-10">
       <h1 className="text-3xl font-bold">Browse Services</h1>
       <p className="mt-2 text-muted-foreground">{services.length} services found</p>
 
