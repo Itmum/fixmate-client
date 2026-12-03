@@ -3,6 +3,7 @@ import { CategoriesSection } from "@/components/categories-section";
 import { FeaturedServices, FeaturedServicesLoading } from "@/components/featured-services";
 import { HeroSection } from "@/components/hero-section";
 import { HowItWorks } from "@/components/how-it-works";
+import { WhyChooseUs } from "@/components/why-choose-us";
 
 // Home page — shown at "/"
 // Each section is its own component, so this file stays short and easy to read.
@@ -30,6 +31,8 @@ export default function Home() {
       </section>
 
       <CategoriesSection />
+
+      <WhyChooseUs />
     </main>
   );
 }
