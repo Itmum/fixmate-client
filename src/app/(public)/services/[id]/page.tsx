@@ -4,7 +4,9 @@ import { Badge } from "@/components/ui/badge";
 import type { Service } from "@/lib/types";
 
 // Service Details page — shown at "/services/<id>"
-export default async function ServiceDetailsPage(props: PageProps<"/services/[id]">) {
+export default async function ServiceDetailsPage(props: {
+  params: Promise<{ id: string }>; // the URL part, e.g. { id: "665f..." }
+}) {
   const { id } = await props.params; // the <id> part of the URL
 
   const res = await fetch(`${process.env.API_URL}/api/services/${id}`);

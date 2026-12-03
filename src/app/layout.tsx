@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   description: "Book verified technicians to repair your devices and home appliances.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"

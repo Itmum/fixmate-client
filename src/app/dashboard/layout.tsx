@@ -7,7 +7,10 @@ import { Logo } from "@/components/logo";
 // Layout for every page inside /dashboard.
 // Dark sidebar on the left (on top for mobile) + the page on the right.
 // No navbar and footer here — those are only for the (public) pages.
-export default function DashboardLayout({ children }: LayoutProps<"/dashboard">) {
+//
+// "children" = the page being shown (e.g. dashboard/customer/page.tsx).
+// React.ReactNode just means "anything React can show".
+export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
       <aside className="flex flex-col gap-6 bg-sidebar p-4 text-sidebar-foreground md:sticky md:top-0 md:h-screen md:w-64">
