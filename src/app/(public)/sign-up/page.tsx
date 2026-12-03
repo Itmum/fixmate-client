@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { signUp } from "@/lib/auth-client";
+import { GoogleButton } from "@/components/google-button";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -112,6 +113,19 @@ export default function SignUpPage() {
         <Button type="submit" size="lg" className="w-full" disabled={loading}>
           {loading ? "Creating account..." : "Sign Up"}
         </Button>
+
+        {/* ---- or ---- line */}
+        <div className="flex items-center gap-3 text-sm text-muted-foreground">
+          <span className="h-px flex-1 bg-border" />
+          or
+          <span className="h-px flex-1 bg-border" />
+        </div>
+
+        {/* Google accounts are always created as customers */}
+        <GoogleButton />
+        <p className="-mt-2 text-center text-xs text-muted-foreground">
+          Google sign-up creates a customer account. Technicians, please use the form above.
+        </p>
 
         <p className="text-center text-sm text-muted-foreground">
           Already have an account?{" "}

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { signIn } from "@/lib/auth-client";
+import { GoogleButton } from "@/components/google-button";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -65,6 +66,15 @@ export default function SignInPage() {
         <Button type="submit" size="lg" className="w-full" disabled={loading}>
           {loading ? "Signing in..." : "Sign In"}
         </Button>
+
+        {/* ---- or ---- line */}
+        <div className="flex items-center gap-3 text-sm text-muted-foreground">
+          <span className="h-px flex-1 bg-border" />
+          or
+          <span className="h-px flex-1 bg-border" />
+        </div>
+
+        <GoogleButton />
 
         <p className="text-center text-sm text-muted-foreground">
           New to FixMate?{" "}
