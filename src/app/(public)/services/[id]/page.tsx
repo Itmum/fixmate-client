@@ -19,7 +19,7 @@ export default async function ServiceDetailsPage(props: {
   const service: Service = await res.json();
 
   return (
-    <main className="mx-auto max-w-4xl p-10">
+    <main className="mx-auto max-w-4xl px-4 py-8 md:py-12">
       {/* Large image */}
       <div className="relative aspect-2/1 overflow-hidden rounded-xl">
         <Image
@@ -37,7 +37,7 @@ export default async function ServiceDetailsPage(props: {
         <Badge>{service.category}</Badge>
         <Badge variant="secondary">{service.serviceMode}</Badge>
       </div>
-      <h1 className="mt-3 text-4xl font-bold">{service.title}</h1>
+      <h1 className="mt-3 text-3xl font-bold md:text-4xl">{service.title}</h1>
 
       {/* Book this service (what it shows depends on who is logged in) */}
       <div className="mt-6">
@@ -45,7 +45,8 @@ export default async function ServiceDetailsPage(props: {
       </div>
 
       {/* Key facts */}
-      <div className="mt-6 grid gap-4 rounded-xl border bg-card p-6 sm:grid-cols-4">
+      {/* 2 columns on phones, 4 on big screens */}
+      <div className="mt-6 grid grid-cols-2 gap-4 rounded-xl border bg-card p-5 lg:grid-cols-4">
         <div>
           <p className="text-sm text-muted-foreground">Starting price</p>
           <p className="text-lg font-semibold">${service.basePrice}</p>
