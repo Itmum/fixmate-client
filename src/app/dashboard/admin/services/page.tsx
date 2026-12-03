@@ -58,42 +58,74 @@ export default async function ManageServicesPage({
           {status ? `No ${status} services right now.` : "No services yet."}
         </p>
       ) : (
-        <div className="rounded-xl border bg-card">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Service</TableHead>
-                <TableHead>Technician</TableHead>
-                <TableHead>Price</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {services.map((service) => (
-                <TableRow key={service._id}>
-                  <TableCell>
+        <>
+          {/* PHONES AND TABLETS: one card per service (lg:hidden = hide on large screens) */}
+          <div className="space-y-4 lg:hidden">
+            {services.map((service) => (
+              <div key={service._id} className="rounded-xl border bg-card p-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
                     <p className="font-medium">{service.title}</p>
-                    <p className="text-xs text-muted-foreground">{service.category}</p>
-                  </TableCell>
-                  <TableCell>{service.technicianName}</TableCell>
-                  <TableCell>${service.basePrice}</TableCell>
-                  <TableCell>
-                    <Badge className={`capitalize ${statusColors[service.approvalStatus]}`}>
-                      {service.approvalStatus}
-                    </Badge>
-                  </TableCell>
-                  <TableCell>
-                    <ServiceStatusButtons
-                      serviceId={service._id}
-                      currentStatus={service.approvalStatus}
-                    />
-                  </TableCell>
+                    <p className="text-sm text-muted-foreground">{service.category}</p>
+                  </div>
+                  <Badge className={`shrink-0 capitalize ${statusColors[service.approvalStatus]}`}>
+                    {service.approvalStatus}
+                  </Badge>
+                </div>
+
+                <div className="mt-3 flex justify-between text-sm">
+                  <span className="text-muted-foreground">By {service.technicianName}</span>
+                  <span className="font-semibold">${service.basePrice}</span>
+                </div>
+
+                <div className="mt-3 border-t pt-3">
+                  <ServiceStatusButtons
+                    serviceId={service._id}
+                    currentStatus={service.approvalStatus}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* LARGE SCREENS: the table (hidden on phones and tablets) */}
+          <div className="hidden rounded-xl border bg-card lg:block">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Service</TableHead>
+                  <TableHead>Technician</TableHead>
+                  <TableHead>Price</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead className="text-right">Actions</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
+              </TableHeader>
+              <TableBody>
+                {services.map((service) => (
+                  <TableRow key={service._id}>
+                    <TableCell>
+                      <p className="font-medium">{service.title}</p>
+                      <p className="text-xs text-muted-foreground">{service.category}</p>
+                    </TableCell>
+                    <TableCell>{service.technicianName}</TableCell>
+                    <TableCell>${service.basePrice}</TableCell>
+                    <TableCell>
+                      <Badge className={`capitalize ${statusColors[service.approvalStatus]}`}>
+                        {service.approvalStatus}
+                      </Badge>
+                    </TableCell>
+                    <TableCell>
+                      <ServiceStatusButtons
+                        serviceId={service._id}
+                        currentStatus={service.approvalStatus}
+                      />
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        </>
       )}
     </div>
   );
