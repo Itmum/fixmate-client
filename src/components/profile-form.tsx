@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { ImageUpload } from "@/components/image-upload";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -71,10 +72,12 @@ export function ProfileForm({ user }: ProfileFormProps) {
           <Input id="area" name="area" defaultValue={user.area ?? ""} placeholder="e.g. Dhanmondi, Dhaka" />
         </div>
 
-        <div className="space-y-2">
-          <Label htmlFor="image">Photo URL</Label>
-          <Input id="image" name="image" type="url" defaultValue={user.image ?? ""} placeholder="https://..." />
-        </div>
+      </div>
+
+      {/* Pick a photo → uploaded to ImgBB → its link is saved as "image" */}
+      <div className="space-y-2">
+        <Label>Profile photo</Label>
+        <ImageUpload name="image" defaultValue={user.image} />
       </div>
 
       <div className="space-y-2">
