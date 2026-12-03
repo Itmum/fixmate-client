@@ -1,4 +1,5 @@
 import { Mail, MapPin, Phone } from "lucide-react";
+import { ProfileForm } from "@/components/profile-form";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { requireUser } from "@/lib/session";
@@ -52,6 +53,9 @@ export default async function ProfilePage() {
           <p className="mt-1 text-sm text-muted-foreground">{user.bio || "No bio yet."}</p>
         </div>
       </div>
+
+      {/* The form starts filled with the current details */}
+      <ProfileForm user={user} />
     </div>
   );
 }
