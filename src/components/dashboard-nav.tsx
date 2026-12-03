@@ -15,7 +15,7 @@ const linksByRole = {
     { href: "/dashboard/technician", label: "Overview" },
     { href: "/dashboard/technician/services", label: "My Services" },
     { href: "/dashboard/technician/add-service", label: "Add Service" },
-    { href: "/dashboard/technician/bookings", label: "Booking Requests" },
+    { href: "/dashboard/technician/requests", label: "Booking Requests" },
   ],
   admin: [
     { href: "/dashboard/admin", label: "Overview" },
