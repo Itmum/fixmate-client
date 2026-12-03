@@ -32,8 +32,13 @@ export function DashboardNav() {
   const pathname = usePathname(); // current URL, e.g. "/dashboard/customer"
   const { data: session } = useSession(); // logged-in user (or null)
 
+  // Still loading the user → show no links yet (avoids flashing the wrong menu)
+  if (!session) {
+    return null;
+  }
+
   // Pick the links for this user's role (customer if unknown)
-  const role = (session?.user.role ?? "customer") as keyof typeof linksByRole;
+  const role = session.user.role as keyof typeof linksByRole;
   const links = [...(linksByRole[role] ?? linksByRole.customer), profileLink];
 
   return (
