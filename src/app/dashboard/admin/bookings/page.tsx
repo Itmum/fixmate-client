@@ -57,42 +57,72 @@ export default async function AllBookingsPage({
           {status ? `No ${status.replace("-", " ")} bookings right now.` : "No bookings yet."}
         </p>
       ) : (
-        <div className="rounded-xl border bg-card">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Service</TableHead>
-                <TableHead>Customer</TableHead>
-                <TableHead>Technician</TableHead>
-                <TableHead>Date</TableHead>
-                <TableHead>Amount</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Payment</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {bookings.map((booking) => (
-                <TableRow key={booking._id}>
-                  <TableCell className="font-medium">{booking.serviceTitle}</TableCell>
-                  <TableCell>{booking.customerName}</TableCell>
-                  <TableCell>{booking.technicianName}</TableCell>
-                  <TableCell>{new Date(booking.preferredDate).toLocaleDateString("en-GB")}</TableCell>
-                  <TableCell>${booking.finalAmount}</TableCell>
-                  <TableCell>
+        <>
+          {/* PHONES AND TABLETS: one card per booking (lg:hidden = hide on large screens) */}
+          <div className="space-y-4 lg:hidden">
+            {bookings.map((booking) => (
+              <div key={booking._id} className="rounded-xl border bg-card p-4">
+                <p className="font-medium">{booking.serviceTitle}</p>
+
+                <div className="mt-2 space-y-1 text-sm text-muted-foreground">
+                  <p>Customer: {booking.customerName}</p>
+                  <p>Technician: {booking.technicianName}</p>
+                  <p>Date: {new Date(booking.preferredDate).toLocaleDateString("en-GB")}</p>
+                </div>
+
+                <div className="mt-3 flex items-center justify-between gap-3 border-t pt-3">
+                  <div className="flex flex-wrap gap-2">
                     <Badge className={`capitalize ${bookingStatusColors[booking.status]}`}>
                       {booking.status}
                     </Badge>
-                  </TableCell>
-                  <TableCell>
                     <Badge className={`capitalize ${paymentStatusColors[booking.paymentStatus]}`}>
                       {booking.paymentStatus}
                     </Badge>
-                  </TableCell>
+                  </div>
+                  <span className="font-semibold">${booking.finalAmount}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* LARGE SCREENS: the table (hidden on phones and tablets) */}
+          <div className="hidden rounded-xl border bg-card lg:block">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Service</TableHead>
+                  <TableHead>Customer</TableHead>
+                  <TableHead>Technician</TableHead>
+                  <TableHead>Date</TableHead>
+                  <TableHead>Amount</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead>Payment</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
+              </TableHeader>
+              <TableBody>
+                {bookings.map((booking) => (
+                  <TableRow key={booking._id}>
+                    <TableCell className="font-medium">{booking.serviceTitle}</TableCell>
+                    <TableCell>{booking.customerName}</TableCell>
+                    <TableCell>{booking.technicianName}</TableCell>
+                    <TableCell>{new Date(booking.preferredDate).toLocaleDateString("en-GB")}</TableCell>
+                    <TableCell>${booking.finalAmount}</TableCell>
+                    <TableCell>
+                      <Badge className={`capitalize ${bookingStatusColors[booking.status]}`}>
+                        {booking.status}
+                      </Badge>
+                    </TableCell>
+                    <TableCell>
+                      <Badge className={`capitalize ${paymentStatusColors[booking.paymentStatus]}`}>
+                        {booking.paymentStatus}
+                      </Badge>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        </>
       )}
     </div>
   );
