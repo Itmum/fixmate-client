@@ -1,7 +1,9 @@
 import Link from "next/link";
-import { CalendarCheck } from "lucide-react";
+import { CalendarCheck, CircleCheck, Wrench } from "lucide-react";
+import { StatCard } from "@/components/stat-card";
 import { buttonVariants } from "@/components/ui/button";
 import { requireUser } from "@/lib/session";
+import type { Booking } from "@/lib/types";
 
 // Checks the login on every visit (see dashboard/layout.tsx)
 export const instant = false;
@@ -14,6 +16,17 @@ export const metadata = {
 export default async function CustomerDashboardPage() {
   const user = await requireUser("customer"); // only customers can see this page
 
+  // Same data as the My Bookings page
+  const res = await fetch(
+    `${process.env.API_URL}/api/bookings/my?email=${encodeURIComponent(user.email)}`
+  );
+  const bookings: Booking[] = await res.json();
+
+  // Count the bookings for each card
+  const activeStatuses = ["requested", "accepted", "in-progress"];
+  const activeJobs = bookings.filter((booking) => activeStatuses.includes(booking.status)).length;
+  const completedJobs = bookings.filter((booking) => booking.status === "completed").length;
+
   return (
     <div className="space-y-8">
       <div>
@@ -23,14 +36,18 @@ export default async function CustomerDashboardPage() {
         </p>
       </div>
 
-      {/* Empty state — real bookings come in a later step */}
-      <div className="flex flex-col items-center gap-3 rounded-xl border bg-card p-10 text-center">
-        <CalendarCheck className="size-10 text-primary" />
-        <h2 className="text-xl font-semibold">No bookings yet</h2>
-        <p className="text-muted-foreground">
-          Find a technician and book your first repair.
-        </p>
-        <Link href="/services" className={buttonVariants()}>
+      {/* 1 card per row on phones, 3 on bigger screens */}
+      <div className="grid gap-4 sm:grid-cols-3">
+        <StatCard title="Total Requests" value={bookings.length} icon={CalendarCheck} />
+        <StatCard title="Active Jobs" value={activeJobs} icon={Wrench} />
+        <StatCard title="Completed Jobs" value={completedJobs} icon={CircleCheck} />
+      </div>
+
+      <div className="flex flex-wrap gap-3">
+        <Link href="/dashboard/customer/bookings" className={buttonVariants()}>
+          View My Bookings
+        </Link>
+        <Link href="/services" className={buttonVariants({ variant: "outline" })}>
           Browse Services
         </Link>
       </div>
