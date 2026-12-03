@@ -38,3 +38,16 @@ export type Booking = {
   paymentStatus: string; // unpaid | paid
   createdAt: string;
 };
+
+// Matches Better Auth's "user" collection (our users)
+export type User = {
+  _id: string;
+  name: string;
+  email: string;
+  image?: string;
+  role: string; // customer | technician | admin
+  phone?: string;
+  area?: string;
+  bio?: string;
+  createdAt: string;
+};
