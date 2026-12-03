@@ -36,7 +36,38 @@ export default async function ManageUsersPage() {
         </p>
       </div>
 
-      <div className="rounded-xl border bg-card">
+      {/* PHONES AND TABLETS: one card per user (lg:hidden = hide on large screens) */}
+      <div className="space-y-4 lg:hidden">
+        {users.map((user) => (
+          <div key={user._id} className="rounded-xl border bg-card p-4">
+            <div className="flex items-center gap-3">
+              <Avatar>
+                <AvatarImage src={user.image ?? undefined} alt={user.name} />
+                <AvatarFallback>{getInitials(user.name)}</AvatarFallback>
+              </Avatar>
+              {/* min-w-0 + break-all: long emails wrap instead of pushing the card wider */}
+              <div className="min-w-0">
+                <p className="font-medium">{user.name}</p>
+                <p className="break-all text-sm text-muted-foreground">{user.email}</p>
+              </div>
+            </div>
+
+            <div className="mt-3 flex items-center justify-between gap-3 border-t pt-3">
+              <span className="text-sm text-muted-foreground">
+                Joined {new Date(user.createdAt).toLocaleDateString("en-GB")}
+              </span>
+              {user.email === admin.email ? (
+                <Badge variant="secondary">Admin (you)</Badge>
+              ) : (
+                <RoleSelect userId={user._id} userName={user.name} currentRole={user.role} />
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* LARGE SCREENS: the table (hidden on phones and tablets) */}
+      <div className="hidden rounded-xl border bg-card lg:block">
         <Table>
           <TableHeader>
             <TableRow>
