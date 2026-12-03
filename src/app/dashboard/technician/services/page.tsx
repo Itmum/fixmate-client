@@ -86,7 +86,6 @@ export default async function MyServicesPage() {
                     <DeleteServiceButton
                       serviceId={service._id}
                       serviceTitle={service.title}
-                      technicianEmail={user.email}
                     />
                   </TableCell>
                 </TableRow>

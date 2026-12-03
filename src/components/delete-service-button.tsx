@@ -20,27 +20,17 @@ import { Button } from "@/components/ui/button";
 type Props = {
   serviceId: string;
   serviceTitle: string;
-  technicianEmail: string;
 };
 
 // Delete button + "Are you sure?" popup, shown in each row of My Services
-export function DeleteServiceButton({ serviceId, serviceTitle, technicianEmail }: Props) {
+export function DeleteServiceButton({ serviceId, serviceTitle }: Props) {
   const router = useRouter();
   const [open, setOpen] = useState(false); // is the popup open?
-  const [loading, setLoading] = useState(false); // true while deleting
 
   async function handleDelete() {
-    setLoading(true);
-    const res = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL}/api/services/${serviceId}?email=${encodeURIComponent(technicianEmail)}`,
-      { method: "DELETE" }
-    );
-    setLoading(false);
-
-    if (!res.ok) {
-      toast.error("Could not delete the service");
-      return;
-    }
+    await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/services/${serviceId}`, {
+      method: "DELETE",
+    });
 
     toast.success("Service deleted");
     setOpen(false); // close the popup
@@ -64,8 +54,8 @@ export function DeleteServiceButton({ serviceId, serviceTitle, technicianEmail }
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction variant="destructive" onClick={handleDelete} disabled={loading}>
-            {loading ? "Deleting..." : "Yes, delete"}
+          <AlertDialogAction variant="destructive" onClick={handleDelete}>
+            Yes, delete
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
