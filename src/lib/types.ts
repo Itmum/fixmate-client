@@ -16,3 +16,25 @@ export type Service = {
   isAvailable: boolean;
   createdAt: string;
 };
+
+// Matches the "bookings" collection (a customer's repair request)
+export type Booking = {
+  _id: string;
+  serviceId: string;
+  serviceTitle: string;
+  serviceImage: string;
+  category: string;
+  basePrice: number;
+  technicianName: string;
+  technicianEmail: string;
+  customerName: string;
+  customerEmail: string;
+  customerPhone: string;
+  address: string;
+  preferredDate: string;
+  problemDescription: string;
+  status: string; // requested | accepted | rejected | in-progress | completed | cancelled
+  finalAmount: number;
+  paymentStatus: string; // unpaid | paid
+  createdAt: string;
+};
